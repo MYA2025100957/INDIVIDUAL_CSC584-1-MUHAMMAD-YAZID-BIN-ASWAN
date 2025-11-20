@@ -1,0 +1,291 @@
+/* --------------------------------------------------------
+   GLOBAL
+-------------------------------------------------------- */
+:root {
+    --bg: #f4f4f4;
+    --text: #222;
+    --muted: #777;
+    --border: #d6d6d6;
+    --input-bg: #fafafa;
+    --radius: 20px;
+    --pill: 30px;
+    --card: #ffffff;
+    font-family: "Inter", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 30px;
+}
+
+/* --------------------------------------------------------
+   WRAPPER + HEADERS
+-------------------------------------------------------- */
+.wrapper, .profile-wrapper {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.top-header h1,
+.profile-wrapper h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.top-header p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* --------------------------------------------------------
+   FORM CARD
+-------------------------------------------------------- */
+form {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.form-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.field-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------
+   INPUTS
+-------------------------------------------------------- */
+input,
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--pill);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+textarea {
+    border-radius: 16px;
+    height: 150px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #888;
+}
+
+.two-col {
+    display: flex;
+    gap: 18px;
+}
+
+.two-col .field-block {
+    flex: 1;
+}
+
+/* --------------------------------------------------------
+   PHOTO UPLOAD PREVIEW
+-------------------------------------------------------- */
+.photo-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.photo-preview {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #e7e7e7;
+    border: 1px solid var(--border);
+}
+
+.photo-row .field-block {
+    flex: 1;
+}
+
+/* --------------------------------------------------------
+   INTRO BLOCK
+-------------------------------------------------------- */
+.intro-block {
+    width: 100%;
+    clear: both;
+}
+
+.intro-block textarea {
+    padding: 16px;
+}
+
+.counter {
+    text-align: right;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------
+   ERRORS
+-------------------------------------------------------- */
+.error-box {
+    margin-top: 10px;
+}
+
+.err-msg {
+    background: #ffe0e0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: #a40000;
+    border: 1px solid #ffb2b2;
+    margin-bottom: 6px;
+}
+
+/* --------------------------------------------------------
+   BUTTONS (FORM)
+-------------------------------------------------------- */
+.form-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+}
+
+button, .btn-edit, .btn-print {
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-submit {
+    background: #222;
+    color: #fff;
+}
+
+.btn-reset {
+    background: #ccc;
+    color: #222;
+}
+
+footer {
+    margin-top: 18px;
+    color: var(--muted);
+}
+
+/* --------------------------------------------------------
+   PROFILE PAGE STYLING
+-------------------------------------------------------- */
+.profile-wrapper {
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.profile-box {
+    display: flex;
+    gap: 35px;
+    background: #fff;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.profile-photo img,
+.profile-photo .placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #d5d5d5;
+    object-fit: cover;
+}
+
+.profile-details {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.profile-details p {
+    margin-bottom: 10px;
+}
+
+.profile-details strong {
+    font-weight: 600;
+}
+
+.about-text {
+    white-space: pre-wrap;
+}
+
+/* Profile Buttons */
+.profile-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-edit, .btn-print {
+    background: #efefef;
+    color: #222;
+}
+
+.btn-edit:hover,
+.btn-print:hover {
+    opacity: 0.85;
+}
+
+/* --------------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------------- */
+@media (max-width: 700px) {
+
+    .two-col {
+        flex-direction: column;
+    }
+
+    .photo-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-box {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .profile-details {
+        text-align: center;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+}
